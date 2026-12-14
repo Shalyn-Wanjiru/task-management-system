@@ -1,7 +1,12 @@
-# Import functions from task_manager.task_utils package
-from task_manager.task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress, tasks
+from task_manager.task_utils import (
+    add_task,
+    mark_task_as_complete,
+    view_pending_tasks,
+    calculate_progress,
+    tasks
+)
 
-# Define the main function
+
 def main():
     while True:
         print("\nTask Management System")
@@ -17,6 +22,7 @@ def main():
             title = input("Enter task title: ")
             description = input("Enter task description: ")
             due_date = input("Enter due date (YYYY-MM-DD): ")
+
             add_task(title, description, due_date)
 
         elif choice == "2":
@@ -25,11 +31,11 @@ def main():
             else:
                 for index, task in enumerate(tasks):
                     status = "Completed" if task["completed"] else "Pending"
-                    print(f"{index}. {task['title']} - {status}")
+                    print(f"{index + 1}. {task['title']} - {status}")
 
                 try:
                     index = int(input("Enter the task number to complete: "))
-                    mark_task_as_complete(index)
+                    mark_task_as_complete(index - 1)
                 except ValueError:
                     print("Please enter a valid number.")
 
